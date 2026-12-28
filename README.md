@@ -31,20 +31,15 @@ On 512 new fixed-column lists, each policy ran four commands in both alert order
 
 Both policies trained on 256 lists. TickCUA also received position, event, identity and memory labels. The GPU comparison uses matched histories through activation. The browser loads the separate primary checkpoint. The task fixes the name column and selects one of four commands. Moving that column can break recognition.
 
-## Local preview
+## Run it in your browser
 
-Use Python 3.10 or newer in this checkout. The commands verify the static site and serve it on the current computer.
+[Launch TickCUA](https://sunggukcha.github.io/tickcua/#try) and choose a layout, command, sampling rate and alert duration. Press **Run** to compare both orders. No GPU, account or inference server is required.
 
-~~~sh
-python3 tools/verify.py
-python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
-~~~
-
-Open [the local site](http://127.0.0.1:8080/). The preview needs no GPU, account or inference server. The published GitHub Pages URL uses the author's Google Analytics property. The tag stays off on local previews. Screen inputs, model outputs and device timing remain in the browser.
+The published page uses the author's Google Analytics property. The model runs on your device. The browser keeps the input pixels, predictions and device timings local.
 
 ## Project files
 
-The site is built for the main branch's docs directory. It includes the browser runtime and examples. Training code, data and standalone model weights have a separate [Hugging Face home](https://huggingface.co/sungguk/TickCUA-0.2M). That repository is reserved for the forthcoming release.
+The docs directory contains the GitHub Pages site, browser runtime and examples. Run tools/verify.py with Python 3.10 or newer to check the files and their hashes. Training code, data and standalone model weights have a separate [Hugging Face home](https://huggingface.co/sungguk/TickCUA-0.2M). That repository is reserved for the forthcoming release.
 
 The Simon Says recording uses [MiniWoB++](https://github.com/Farama-Foundation/miniwob-plusplus). See the [MIT notice](LICENSE-MiniWoB.txt).
 

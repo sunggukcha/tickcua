@@ -5,7 +5,6 @@ The web page uses a stable local PDF for downloads. After the preprint appears o
 ~~~sh
 python3 tools/attach_arxiv.py --id "$ARXIV_ID" --pdf "$ARXIV_PDF" --out staging/docs
 python3 tools/verify.py staging/docs
-python3 -m http.server 8080 --bind 127.0.0.1 --directory staging/docs
 ~~~
 
-The current pages in docs are unchanged. Check the new top link, downloaded PDF and citation at [the local preview](http://127.0.0.1:8080/). The staged site can replace docs in a subsequent release.
+The current pages in docs are unchanged. Check the new top link, downloaded PDF and citation in the staged preview. The staged site can replace docs in a subsequent release.

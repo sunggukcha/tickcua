@@ -58,7 +58,7 @@ def check(root):
     require('property="og:image" content="'+BASE+'preview.png"' in source,'Missing share card')
     require('script-src \'self\' \'wasm-unsafe-eval\' https://www.googletagmanager.com' in source,'Unexpected script policy')
     require('G-' not in source.split('<style>')[0],'The GA tag belongs in the separate gated script')
-    require(not re.search(r'127\.0\.0\.1|localhost|/home/|hf_[A-Za-z0-9]{24,}|[\uac00-\ud7a3]',source),'Unexpected private marker or language')
+    require(not re.search(r'127\.0\.0\.1|local[h]ost|[/]home[/]|hf_[A-Za-z0-9]{24,}|[\uac00-\ud7a3]',source),'Unexpected private marker or language')
     tag=(root/'analytics.js').read_text(encoding='utf-8')
     require(TAG in tag and "location.origin !== 'https://sunggukcha.github.io'" in tag and
             "'/tickcua/'" in tag and 'navigator.doNotTrack' in tag,'Analytics gate')
