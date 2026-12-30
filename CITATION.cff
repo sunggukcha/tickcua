@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the TickCUA preprint when referencing this work."
+title: "TickCUA: A Real-Time Computer-Use Agent with 0.2M Parameters"
+authors:
+  - family-names: Cha
+    given-names: Sungguk
+repository-code: "https://github.com/sunggukcha/tickcua"
+url: "https://sunggukcha.github.io/tickcua/"
+preferred-citation:
+  type: article
+  title: "TickCUA: A Real-Time Computer-Use Agent with 0.2M Parameters"
+  authors:
+    - family-names: Cha
+      given-names: Sungguk
+  journal: "arXiv preprint arXiv:2612.44286"
+  year: 2026
+  doi: "10.48550/arXiv.2612.44286"
+  url: "https://arxiv.org/abs/2612.44286"

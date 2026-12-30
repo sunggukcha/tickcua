@@ -7,16 +7,11 @@ import shutil
 import subprocess
 import tempfile
 
-from verify import ROOT, PAYLOAD, check, digest, manifest, require
-
-
-def once(text, source, replacement):
-    require(text.count(source)==1,'Unexpected source edition or already updated')
-    return text.replace(source,replacement,1)
+from verify import ARXIV, ROOT, PAYLOAD, check, digest, manifest, require
 
 
 def stage(original, dest, identifier, pdf):
-    require(re.fullmatch(r'[0-9]{2}(?:0[1-9]|1[0-2])\.[0-9]{5}(?:v[1-9]\d*)?',identifier),'Invalid arXiv ID')
+    require(re.fullmatch(re.escape(ARXIV)+r'(?:v[1-9]\d*)?',identifier),'Expected the published TickCUA ID')
     require(not dest.exists() and not dest.resolve().is_relative_to(original.resolve()), 'Use a new output path outside docs')
     check(original)
     body=pdf.read_bytes()
@@ -27,12 +22,6 @@ def stage(original, dest, identifier, pdf):
             'TickCUA' in first and 'Sungguk Cha' in first,'Not the named TickCUA manuscript')
     require(re.search(r'arXiv:\s*'+re.escape(identifier)+r'(?:v\d+)?\b',first,re.I),'Need the corresponding stamped arXiv PDF')
     source=(original/'index.html').read_text(encoding='utf-8')
-    top='https://arxiv.org/abs/'+identifier
-    source=once(source,'href="TickCUA.pdf"><span>Paper PDF</span>',f'href="{top}"><span>arXiv</span>')
-    source=once(source,'<meta name="citation_title"',f'<meta name="citation_arxiv_id" content="{identifier}">\n<meta name="citation_title"')
-    year=2000+int(identifier[:2])
-    source=once(source,'  year = {2026},\n  note = {Preprint}',
-                f'  year = {{{year}}},\n  eprint = {{{identifier}}},\n  archivePrefix = {{arXiv}},\n  url = {{{top}}}')
     head,tail=source.split(PAYLOAD)
     blob,last=tail.split('</script>',1)
     payload=json.loads(blob)
@@ -47,7 +36,7 @@ def stage(original, dest, identifier, pdf):
         (output/'SHA256SUMS').write_text(manifest(output))
         check(output)
         output.rename(dest)
-    print('Prepared',dest,'with',top)
+    print('Prepared',dest,'with','https://arxiv.org/abs/'+identifier)
 
 
 if __name__=='__main__':

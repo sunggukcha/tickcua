@@ -19,13 +19,8 @@ function unpack(value,type,inspect) {
   if(inspect)inspect(arr)
   return URL.createObjectURL(new Blob([arr],{type}))
 }
-set('checksums','SHA-256 · TickCUA-training.zip\n'+data.kitSha+
-  '\n\nSHA-256 · model.safetensors\n'+data.weightSha+
-  '\n\nSHA-256 · TickCUA-checkpoints.zip\n'+data.tableKitSha+
-  '\n\nSHA-256 · TickCUA-pairs.zip\n'+data.pairKitSha+
-  '\n\nSHA-256 · TickCUA-replay.zip\n'+data.replayKitSha)
-$('checksums').append('\n\nSHA-256 · TickCUA.pdf\n'+data.downloads.paper.sha256)
-$('citeSave').href=URL.createObjectURL(new Blob([$('paperBib').textContent+'\n'],{type:'text/plain;charset=utf-8'}))
+set('checksums','SHA-256 · TickCUA.pdf\n'+data.downloads.paper.sha256+
+  '\n\nSHA-256 · tickcua-npz-v1.zip\n'+data.downloads.data.sha256)
 $('graph').src=$('graph2').src='data:image/svg+xml;base64,'+data.figure
 $('saveGraph').href=unpack(data.figure,'image/svg+xml')
 $('saveGraph').download='TickCUA-scale.svg'
@@ -1037,13 +1032,10 @@ function copyCommand(button,source,status){
   }
 }
 copyCommand('copyRecipe','commandsText','copyStatus')
-copyCommand('copyCheckpoints','checkpointsText','checkpointStatus')
 copyCommand('copyTrain','trainText','trainStatus')
 copyCommand('copyPairs','pairsText','pairStatus')
 copyCommand('copyStill','stillText','stillStatus')
 copyCommand('copyReplay','replayText','replayStatus')
-copyCommand('copyOrdinal','ordinalText','ordinalStatus')
-copyCommand('copyGPU','gpuText','gpuStatus')
 $('jumpOrdinal').onclick=()=>{
   const panel=$('ordinalDemo')
   panel.open=true

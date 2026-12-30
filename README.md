@@ -2,7 +2,7 @@
 
 **A real-time computer-use agent with 0.2M parameters.**
 
-[Web demo](https://sunggukcha.github.io/tickcua/) · [Companion paper](docs/TickCUA.pdf) · [Hugging Face](https://huggingface.co/sungguk/TickCUA-0.2M)
+[Web demo](https://sunggukcha.github.io/tickcua/) · [arXiv:2612.44286](https://arxiv.org/abs/2612.44286) · [PDF](https://arxiv.org/pdf/2612.44286) · [Code](https://huggingface.co/sungguk/TickCUA-0.2M) · [Dataset](https://huggingface.co/datasets/sungguk/TickCUA-Boards) · [BibTeX](docs/TickCUA.bib)
 
 [![TickCUA sees the same final job list and clicks different reports after two orders of alerts.](docs/preview.png)](https://sunggukcha.github.io/tickcua/)
 
@@ -39,8 +39,30 @@ The published page uses the author's Google Analytics property. The model runs o
 
 ## Project files
 
-The docs directory contains the GitHub Pages site, browser runtime and examples. Run tools/verify.py with Python 3.10 or newer to check the files and their hashes. Training code, data and standalone model weights have a separate [Hugging Face home](https://huggingface.co/sungguk/TickCUA-0.2M). That repository is reserved for the forthcoming release.
+The `docs` directory contains the GitHub Pages site, browser runtime, [arXiv PDF](docs/TickCUA.pdf) and examples. Run `python3 tools/verify.py` with Python 3.10 or newer to check the files and their hashes.
+
+- [Training and evaluation code](https://huggingface.co/sungguk/TickCUA-0.2M) · MIT
+- [TickCUA Boards](https://huggingface.co/datasets/sungguk/TickCUA-Boards) · 1,188 job lists, 8,316 labeled screens · CC BY 4.0
+- [Figure 2 sample](https://huggingface.co/datasets/sungguk/TickCUA-Boards/viewer/default/test?row=34) · replay both alert orders from the paper
+
+The trained agent runs in the browser. To train a local checkpoint, follow the instructions in the code repository. Standalone checkpoints are outside this release.
 
 The Simon Says recording uses [MiniWoB++](https://github.com/Farama-Foundation/miniwob-plusplus). See the [MIT notice](LICENSE-MiniWoB.txt).
 
-[Sungguk Cha](https://sunggukcha.github.io/) · [Paper and citation](https://sunggukcha.github.io/tickcua/#paper)
+## Citation
+
+[Sungguk Cha](https://sunggukcha.github.io/pages/cv.html#tickcua). [*TickCUA: A Real-Time Computer-Use Agent with 0.2M Parameters*](https://arxiv.org/abs/2612.44286). arXiv:2612.44286 [cs.AI], 2026.
+
+```bibtex
+@misc{tickcua2026,
+  title = {{TickCUA: A Real-Time Computer-Use Agent with 0.2M Parameters}},
+  author = {Cha, Sungguk},
+  year = {2026},
+  eprint = {2612.44286},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2612.44286}
+}
+```
+
+[Download the citation](docs/TickCUA.bib) · [Paper and citation](https://sunggukcha.github.io/tickcua/#paper)
